@@ -1,46 +1,29 @@
-// Use ESM syntax to avoid CJS deprecation warning
-import { defineConfig } from 'vite';
+import babel from '@rolldown/plugin-babel';
 import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [
-    react({
-      babel: {
-        plugins: [
-          [
-            'babel-plugin-styled-components',
-            {
-              displayName: true,
-              fileName: true,
-              meaninglessFileNames: ['index', 'styles'],
-              pure: true,
-              // This makes class names more readable in development
-              // Example: ComponentName__StyledElement instead of sc-bdVaJa bDWbJq
-              classNamePrefix: process.env.NODE_ENV !== 'production' ? '' : 'sc-'
-            }
-          ]
-        ]
-      }
-    })
+    react(),
+    babel({
+      include: /[\\/]src[\\/].*\.jsx$/,
+      plugins: [
+        ['babel-plugin-styled-components', {
+          displayName: true,
+          fileName: true,
+          meaninglessFileNames: ['index', 'styles'],
+          pure: true,
+        }],
+      ],
+    }),
   ],
   root: 'src',
   base: './',
   build: {
     outDir: '../dist',
+    emptyOutDir: true,
   },
   server: {
-    open: true
-  },
-  esbuild: {
-    loader: 'jsx',
-    include: /\.js$/,
-    exclude: [],
-  },
-  optimizeDeps: {
-    esbuildOptions: {
-      loader: {
-        '.js': 'jsx',
-      },
-    },
+    open: true,
   },
 });

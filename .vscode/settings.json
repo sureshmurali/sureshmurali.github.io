@@ -3,7 +3,6 @@
     "[javascript]": {
         "editor.formatOnSave": false
     },
-    "eslint.autoFixOnSave": true,
     "editor.codeActionsOnSave": {
         "source.fixAll.eslint": "explicit"
     },

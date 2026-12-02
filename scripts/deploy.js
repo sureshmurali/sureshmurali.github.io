@@ -40,7 +40,7 @@ function deploy() {
     ghpages.publish(distPath, {
       branch: 'gh-pages',
       message: 'Auto-deploy from main branch',
-      repo: 'https://github.com/sureshmurali/My-Portfolio.git',
+      repo: 'https://github.com/sureshmurali/sureshmurali.github.io.git',
     }, (err) => {
       if (err) {
         console.error('Deployment failed:', err);
@@ -51,7 +51,7 @@ function deploy() {
     });
   } else {
     console.log('Not on main branch - skipping deployment to gh-pages');
-    console.log('To deploy, please switch to the main branch and run "yarn deploy"');
+    console.log('To deploy, please switch to the main branch and run "npm run deploy"');
   }
 }
 
