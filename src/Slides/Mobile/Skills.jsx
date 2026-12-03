@@ -38,7 +38,7 @@ const Container = styled.section`
 
 const SkillsTitle = styled.div`
   font-family: 'AvenirHeavy';
-  color: #000;
+  color: var(--text-primary);
   @media ${device.mobileS} {
     font-size: 40px;
   }
@@ -57,6 +57,7 @@ const SkillsTitle = styled.div`
 `;
 
 const SkillsList = styled.div`
+  color: var(--text-secondary);
   font-family: 'AvenirRoman';
   z-index: 1;
   

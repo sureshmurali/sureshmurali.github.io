@@ -47,7 +47,7 @@ const getTitleFontSize = () => {
 const AboutMeTitle = styled.div`
   font-family: 'AvenirHeavy';
   position: absolute;
-  color: #EEE;
+  color: var(--section-lettering);
   top: 10%;
   left: -15%;
   font-size: ${getTitleFontSize};
@@ -104,6 +104,7 @@ const getDescriptionTransform = () => {
  * AboutMeDescription component - Text description that appears below the title
  */
 const AboutMeDescription = styled.div`
+  color: var(--text-secondary);
   align-items: center;
   font-family: 'AvenirLight';
   text-align: left;

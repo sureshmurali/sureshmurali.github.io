@@ -60,7 +60,7 @@ const getTitleFontSize = () => {
 const ContactTitle = styled.div`
   font-family: 'AvenirHeavy';
   position: absolute;
-  color: #EEE;
+  color: var(--section-lettering);
   top: 12%;
   left: -70%;
   font-size: ${getTitleFontSize};

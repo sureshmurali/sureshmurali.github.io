@@ -3,8 +3,8 @@
  * 
  * This component creates a text reveal animation where:
  * 1. Text slides up from below
- * 2. A white block covers the text initially
- * 3. The white block fades away to reveal the text
+ * 2. A reveal mask covers the text initially
+ * 3. The reveal mask fades away to reveal the text
  */
 
 // React imports
@@ -36,7 +36,7 @@ const FONT_SIZES = {
 
 /**
  * Transform multiplier for initial position
- * Text starts below the visible area and slides up from white block
+ * Text starts below the visible area and slides up from reveal mask
  */
 const TRANSFORM_MULTIPLIER = 1.4;
 
@@ -84,15 +84,15 @@ const TextToReveal = React.forwardRef((props, ref) => {
 TextToReveal.displayName = 'TextToReveal';
 
 /**
- * White overlay block that will animate away to reveal text
+ * Overlay mask that will animate away to reveal text
  */
-const WhiteBlock = React.forwardRef((props, ref) => {
+const RevealMask = React.forwardRef((props, ref) => {
   return (
     <div 
       ref={ref}
       style={{
         position: 'absolute',
-        backgroundColor: 'white',
+        backgroundColor: 'var(--page-bg)',
         marginRight: '100%',
         // border: '5px solid green',
         width: '120%',
@@ -104,7 +104,7 @@ const WhiteBlock = React.forwardRef((props, ref) => {
 });
 
 // Add display name for debugging
-WhiteBlock.displayName = 'WhiteBlock';
+RevealMask.displayName = 'RevealMask';
 
 
 /**
@@ -117,7 +117,7 @@ WhiteBlock.displayName = 'WhiteBlock';
 const NameReveal = ({ text, fontFamily = 'Valencia', timeDelay }) => {
   // Create refs to DOM elements we'll animate with GSAP
   const textRef = useRef(null);    // Reference to the text element
-  const blockRef = useRef(null);   // Reference to the white block overlay
+  const blockRef = useRef(null);   // Reference to the reveal mask overlay
   const [reveal, setReveal] = useState(false); // Track reveal state like original
   
   // Set up the reveal trigger with the original timing
@@ -175,7 +175,7 @@ const NameReveal = ({ text, fontFamily = 'Valencia', timeDelay }) => {
       >
         {text}
       </TextToReveal>
-      <WhiteBlock ref={blockRef} />
+      <RevealMask ref={blockRef} />
     </Stage>
   );
 }

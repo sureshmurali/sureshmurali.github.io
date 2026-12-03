@@ -18,7 +18,7 @@ const Container = styled.section`
     align-items: center;
     height: 50vh;
     width: 100%;
-    background-color: white;
+    background-color: var(--page-bg);
     overflow: hidden; /* Prevent any overflow issues */
 `;
 
@@ -45,7 +45,7 @@ const TitleStage = styled.div`
 const NameText = styled.div`
   font-family: 'Valencia';
   text-align: center;
-  color: #333;
+  color: var(--text-primary);
   position: relative;
   @media ${device.mobileS} {
     font-size: 70px;
@@ -68,7 +68,7 @@ const NameText = styled.div`
 const TitleText = styled.div`
   font-family: 'AvenirRoman';
   text-align: center;
-  color: #333;
+  color: var(--text-secondary);
   position: relative;
   @media ${device.mobileS} {
     font-size: 20px;

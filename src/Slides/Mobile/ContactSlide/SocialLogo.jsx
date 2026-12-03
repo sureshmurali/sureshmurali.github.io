@@ -13,6 +13,7 @@ import gsap from 'gsap'; // GreenSock Animation Platform
 import device from '../../../Assets/Responsive/breakpoints';
 
 const LogoImage = styled.img`
+  filter: var(--icon-filter);
 /* border: 1px solid black; */
   @media ${device.mobileS} {
     height: 50px;

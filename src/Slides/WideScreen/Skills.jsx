@@ -47,7 +47,7 @@ const getTitleFontSize = () => {
 const SkillsTitle = styled.div`
   font-family: 'AvenirHeavy';
   position: absolute;
-  color: #EEE;
+  color: var(--section-lettering);
   top: 30%;
   right: -50%;
   font-size: ${getTitleFontSize};
@@ -81,6 +81,7 @@ const getListFontSize = () => {
  * SkillsList component - List of skills displayed in two columns
  */
 const SkillsList = styled.div`
+  color: var(--text-secondary);
   display: flex;
   flex-flow: row nowrap;
   justify-content: space-between;

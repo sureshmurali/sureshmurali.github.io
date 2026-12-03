@@ -7,7 +7,7 @@
  * 3. Rendering the appropriate project details based on scroll position
  */
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import styled from 'styled-components';
 
 // Components
@@ -88,54 +88,30 @@ const Work = () => {
   const containerRef = useRef(null);
   
   // State hooks
-  const [slideHeight, setSlideHeight] = useState(0);
   const [slideNumber, setSlideNumber] = useState(0);
   const [refreshToggle, setRefreshToggle] = useState(false);
   
   // Constants
   const slideHeightMultiplier = 1.4; // Each slide is 140% of viewport height
   
-  /**
-   * Handle scroll event with useCallback for better performance
-   * Uses GSAP for smoother animation transitions
-   */
-  const handleScroll = useCallback(() => {
-    // Get scroll information
-    const { scrollTop } = document.documentElement;
-    
-    // Calculate current slide index based on scroll position
-    const newSlideIndex = Math.floor(scrollTop / slideHeight);
-    
-    // Update slide if we're moving to a different valid slide
-    const isNewSlide = newSlideIndex !== slideNumber;
-    const isValidForward = slideNumber < workDetails.length - 1;
-    const isValidBackward = slideNumber === workDetails.length - 1 && newSlideIndex < slideNumber;
-    
-    if (isNewSlide && (isValidForward || isValidBackward)) {
-      // Update slide number state
-      setSlideNumber(newSlideIndex);
-    }
-  }, [slideHeight, slideNumber]);
-  
-  /**
-   * Setup event listeners and calculate initial slide height
-   */
   useEffect(() => {
-    // Calculate slide height (140% of viewport height)
-    const calculatedHeight = Math.round(
-      window.document.documentElement.clientHeight * slideHeightMultiplier
-    );
-    setSlideHeight(calculatedHeight);
-    
-    // Add scroll event listener with passive flag for better performance
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    
-    // Cleanup function to remove event listener
+    function updateSlide() {
+      const { clientHeight, scrollTop } = document.documentElement;
+      const slideHeight = Math.round(clientHeight * slideHeightMultiplier);
+      if (!slideHeight) return;
+      const index = Math.floor(scrollTop / slideHeight);
+      setSlideNumber(Math.max(0, Math.min(index, workDetails.length - 1)));
+    }
+
+    updateSlide();
+    window.addEventListener('scroll', updateSlide, { passive: true });
+    window.addEventListener('resize', updateSlide);
     return () => {
-      window.removeEventListener('scroll', handleScroll, { passive: true });
+      window.removeEventListener('scroll', updateSlide);
+      window.removeEventListener('resize', updateSlide);
     };
-  }, [handleScroll]); // Only re-run if handleScroll changes
-  
+  }, []);
+
   /**
    * Effect to trigger animation only when slideNumber changes
    * This toggles the refreshToggle state which is passed to TextContent

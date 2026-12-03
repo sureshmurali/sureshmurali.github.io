@@ -30,6 +30,7 @@ const getLogoSize = () => {
  * LogoImage component - Styled image for social media icons
  */
 const LogoImage = styled.img`
+  filter: var(--icon-filter);
   height: ${getLogoSize};
   width: ${getLogoSize};
 `;

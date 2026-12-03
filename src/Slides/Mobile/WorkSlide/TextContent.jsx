@@ -7,9 +7,8 @@
  * 3. Responsive text sizing based on screen size
  */
 
-import { useEffect, useRef } from 'react';
 import styled from 'styled-components';
-import gsap from 'gsap'; // GreenSock Animation Platform
+import TextReveal from '../../TextReveal';
 import device from '../../../Assets/Responsive/breakpoints';
 
 const TextContainer = styled.section`
@@ -24,6 +23,7 @@ width: 100%;
 `;
 
 const ProjectName = styled.div`
+  color: var(--text-primary);
   font-family: 'AvenirHeavy';
   @media ${device.mobileS} {
     font-size: 40px;
@@ -44,6 +44,7 @@ const ProjectName = styled.div`
 `;
 
 const ProjectDesc = styled.div`
+  color: var(--text-secondary);
   padding-top:2%;
   font-family: 'AvenirBook';
   @media ${device.laptopL} {
@@ -56,6 +57,7 @@ const ProjectDesc = styled.div`
 `;
 
 const MyRole = styled.div`
+  color: var(--text-secondary);
   padding-top:5%;
   font-family: 'AvenirMedium';
   @media ${device.laptopL} {
@@ -68,6 +70,7 @@ const MyRole = styled.div`
 `;
 
 const ProjectID = styled.div`
+  color: var(--text-muted);
   font-family: 'AvenirHeavy';
   @media ${device.laptopL} {
     font-size: 30px;
@@ -80,6 +83,7 @@ const ProjectID = styled.div`
 `;
 
 const ProjectType = styled.div`
+  color: var(--text-muted);
   font-family: 'AvenirHeavy';
   @media ${device.laptopL} {
     font-size: 30px;
@@ -108,81 +112,6 @@ align-items: center;
 padding-top:5%;
 height: 100%;
 `;
-
-/**
- * TextReveal component - Handles the text reveal animation using GSAP
- * This replaces the previous CSS keyframes approach with GSAP for better performance
- */
-const TextReveal = ({ children, inline, refreshToggle }) => {
-  // Create refs for the text and overlay elements
-  const textRef = useRef(null);
-  const overlayRef = useRef(null);
-  
-  // Set up animations when the component mounts or refreshToggle changes
-  useEffect(() => {
-    if (!textRef.current || !overlayRef.current) return;
-    
-    // Reset the animation state
-    gsap.set(textRef.current, { color: '#FFF' });
-    gsap.set(overlayRef.current, { 
-      left: 0,
-      width: '0%',
-      opacity: 1
-    });
-    
-    // Create a timeline for better control of animation sequence
-    const tl = gsap.timeline();
-    
-    // Add the overlay reveal animation
-    tl.to(overlayRef.current, {
-      width: '100%',
-      duration: 0.5,
-      ease: 'power2.inOut'
-    })
-    .to(overlayRef.current, {
-      left: '100%',
-      width: '0%',
-      duration: 0.5,
-      ease: 'power2.inOut'
-    })
-    .to(textRef.current, {
-      color: '#333',
-      duration: 0.01,
-      delay: -0.5 // Start slightly before the overlay finishes
-    });
-    
-    // Cleanup function
-    return () => {
-      tl.kill(); // Kill the timeline if component unmounts during animation
-    };
-  }, [refreshToggle]); // Re-run when refreshToggle changes
-  
-  return (
-    <span 
-      ref={textRef}
-      style={{
-        display: inline ? 'inline' : 'block',
-        color: '#FFF',
-        position: 'relative'
-      }}
-    >
-      {children}
-      <span 
-        ref={overlayRef}
-        style={{
-          content: '',
-          top: 0,
-          left: 0,
-          position: 'absolute',
-          width: '0%',
-          height: '100%',
-          background: '#222',
-          zIndex: 1
-        }}
-      />
-    </span>
-  );
-};
 
 /**
  * TextContent Component - Displays project details with animated text reveals

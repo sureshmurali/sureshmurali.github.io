@@ -27,3 +27,33 @@ src: url('./Fonts/Avenir/Avenir-Heavy-05.ttf');
 font-family: 'Valencia';
 src: url('./Fonts/Valencia/Valencia.ttf');
 }
+
+:root {
+  color-scheme: dark;
+  --page-bg: #222;
+  --text-primary: #fff;
+  --text-secondary: #cecece;
+  --text-muted: #aaa;
+  --section-lettering: #747474;
+  --control-border: #616161;
+  --control-hover: #363636;
+  --icon-filter: invert(1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --page-bg: #fff;
+  --text-primary: #222;
+  --text-secondary: #444;
+  --text-muted: #606060;
+  --section-lettering: #eee;
+  --control-border: #ccc;
+  --control-hover: #f1f1f1;
+  --icon-filter: none;
+}
+
+html, body {
+  overflow-x: clip;
+  background: var(--page-bg);
+  color: var(--text-primary);
+}

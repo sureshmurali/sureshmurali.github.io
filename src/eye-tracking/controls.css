@@ -1,0 +1,70 @@
+.eye-controls {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 101;
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  max-width: calc(100vw - 32px);
+  color: var(--text-primary);
+  font: 13px/1.4 'AvenirMedium', sans-serif;
+}
+
+.eye-controls__buttons {
+  display: flex;
+  align-items: center;
+  background: var(--page-bg);
+  border: 1px solid var(--control-border);
+  border-radius: 24px;
+}
+
+.eye-controls button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0 14px;
+  min-height: 44px;
+  border-radius: 24px;
+}
+
+.eye-controls button + button {
+  border-inline-start: 1px solid var(--control-border);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.eye-controls button:first-child {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.eye-controls button:hover { background: var(--control-hover); }
+.eye-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+#eye-tracking-status:not(:empty) {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--page-bg);
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.eye-markers {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.eye-markers > span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: var(--text-primary);
+  font: 500 clamp(26px, 3vw, 44px)/1 ui-monospace, monospace;
+  text-shadow: 0 0 3px var(--page-bg), 0 0 1px var(--page-bg);
+}

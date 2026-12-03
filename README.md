@@ -28,6 +28,13 @@ Website link: [sureshmurali.github.io](https://sureshmurali.github.io)
 - Node.js 24 LTS and npm
 - React 19, Vite 8, and styled-components 6
 - GSAP and react-responsive
+- MediaPipe Tasks Vision for on-device eye tracking
+
+## Blink controls
+
+The portfolio opens in dark mode. Choose **Enable eye tracking**, allow the camera, and look toward it. Two mirrored markers follow your eyes across the viewport. Each shows `+` while open and `-` while closed. Closing both eyes switches themes immediately. Open both eyes to arm the next blink.
+
+Camera access requires HTTPS or localhost. **Stop eye tracking** releases the camera. The theme button also works independently. The site loads the worker, WebAssembly runtime, and version 1 of the float16 model on demand and processes frames in the browser. [MediaPipe Face Landmarker model](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task)
 
 ## Development & Deployment
 
@@ -54,6 +61,7 @@ Open [http://localhost:5173](http://localhost:5173) to view the portfolio.
 
 | Command | Purpose |
 | --- | --- |
+| `npm test` | Check blink detection and eye marker coordinates. |
 | `npm run lint` | Check JavaScript, JSX, and React hooks. |
 | `npm run build` | Create the production bundle in `dist`. |
 | `npm run preview` | Serve the production bundle locally after building. |

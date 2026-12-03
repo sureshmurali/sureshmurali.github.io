@@ -17,6 +17,7 @@ export default defineConfig({
       ],
     }),
   ],
+  worker: { format: 'es' },
   root: 'src',
   base: './',
   build: {

@@ -22,6 +22,7 @@ const Container = styled.section`
 `;
 
 const AboutMeDescription = styled.span`
+  color: var(--text-secondary);
   font-family: 'AvenirRoman';
   font-size: 24px;
   text-align: center;

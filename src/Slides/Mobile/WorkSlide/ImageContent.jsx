@@ -18,6 +18,7 @@ import TeslaImages from './ParallaxImages/TeslaImages';
 import EyepImages from './ParallaxImages/EyepImages';
 
 const ImageContainer = styled.div`
+:root[data-theme='dark'] & img { mix-blend-mode: normal; }
 /* border: 0.1px dashed black; */
 width:100%;
 height:900vh;

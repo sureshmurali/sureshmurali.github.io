@@ -10,6 +10,7 @@ import MobileHero from './Slides/Mobile/HeroSlide/Hero';
 import MobileWork from './Slides/Mobile/WorkSlide/Work';
 import MobileSkills from './Slides/Mobile/Skills';
 import MobileContact from './Slides/Mobile/ContactSlide/Contact';
+import EyeControls from './eye-tracking/EyeControls';
 import './Assets/index.css';
 
 const GlobalStyle = createGlobalStyle`
@@ -47,6 +48,7 @@ const App = () => {
         </>
       )}
       <GlobalStyle />
+      <EyeControls />
     </>
   );
 };
